@@ -32,6 +32,11 @@ services:
     #
     # network_mode: host
     #
+    # Home Assistant: the container can't resolve `.local` names, so enter your Home Assistant's
+    # IP address as the broker host in Settings. Or uncomment and fill in the line below to keep
+    # using the name:
+    # extra_hosts: ["homeassistant.local:192.168.1.50"]
+    #
     environment:
       # Wires the dashboard's "Apply update" button to the watchtower sidecar below. The token
       # must match WATCHTOWER_HTTP_API_TOKEN on the watchtower service. The default below works
