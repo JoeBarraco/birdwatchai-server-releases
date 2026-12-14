@@ -48,10 +48,13 @@ download. ~15 minutes of which is actually hands-on.
    customisation settings?"** → click **Edit Settings**.
 
    **General tab:**
-   - **Set hostname**: `birdwatch` (or anything — this becomes how you
-     reach the Pi on the network: `birdwatch.local`).
+   - **Set hostname**: `birdwatchai`. This becomes how you reach the Pi
+     on the network: `birdwatchai.local`. (Pre-configured BirdWatchAI units
+     ship with this hostname already set, and the rest of this guide
+     assumes it.)
    - **Set username and password**: pick something memorable; you'll SSH
-     in with these. Don't leave the default username — `pi` is well-known.
+     in with these. (Pre-configured units: use the login printed on the
+     quick setup sheet that came in the box.)
    - **Configure wireless LAN**: tick this if you're using Wi-Fi. Enter
      your SSID + password. Pick your Wi-Fi country (e.g. US).
    - **Set locale settings**: time zone + keyboard layout for your region.
@@ -85,15 +88,17 @@ download. ~15 minutes of which is actually hands-on.
 From PowerShell or Windows Terminal:
 
 ```powershell
-ssh birdwatch@birdwatch.local
+ssh <username>@birdwatchai.local
 ```
 
-(Replace `birdwatch` on both sides with whatever username + hostname you
-set in Step 1.) Accept the fingerprint when prompted, enter your password.
+(Replace `<username>` with the username you set in Step 1, or the one on
+your quick setup sheet if your Pi came pre-configured. The hostname stays
+`birdwatchai.local` unless you picked a different one.)
+Accept the fingerprint when prompted, enter your password.
 
 **If `.local` doesn't resolve** (some Windows configs disable mDNS), find
 the Pi's IP in your router's admin page (look for the hostname you set),
-then `ssh birdwatch@<that IP>`.
+then `ssh <username>@<that IP>`.
 
 ### If SSH shouts "REMOTE HOST IDENTIFICATION HAS CHANGED!"
 
@@ -111,12 +116,12 @@ always benign. A Pi generates brand-new SSH host keys the first time it
 boots a new image. Your PC remembers the *old* keys under the same name,
 sees different ones, and refuses to connect. You'll hit this if you've
 re-imaged the SD card, swapped in a different Pi, or reused a hostname
-(`birdwatch.local`) that some other machine used to answer to.
+(`birdwatchai.local`) that some other machine used to answer to.
 
 Tell your PC to forget the old keys for that name:
 
 ```powershell
-ssh-keygen -R birdwatch.local
+ssh-keygen -R birdwatchai.local
 ```
 
 (Use the same hostname — or IP — you're actually connecting to. If you've
@@ -219,7 +224,7 @@ logging out + back in.
 The SSH session will drop. Wait ~30 s and reconnect:
 
 ```powershell
-ssh birdwatch@birdwatch.local
+ssh <username>@birdwatchai.local
 ```
 
 ## 6. Install BirdWatchAI Server
@@ -245,7 +250,7 @@ Should list a container named `birdwatch` with status `Up X seconds`.
 In your browser, on the same network:
 
 ```
-http://birdwatch.local:8080
+http://birdwatchai.local:8080
 ```
 
 (Or `http://<pi-ip>:8080` if `.local` doesn't resolve.)
@@ -340,9 +345,9 @@ history**, which copies the old database and its snapshots in from
 | Symptom | What to try |
 |---|---|
 | `ssh: Could not resolve hostname` | Use the Pi's IP instead of `.local` — find it in your router's admin page. (BirdWatchFinder can't help yet at this step; it looks for the running server on port 8080, which doesn't exist until after install.) |
-| Dashboard `birdwatch.local:8080` won't load / don't know the Pi's IP | Run **BirdWatchFinder** (see [FIND-SERVER.md](FIND-SERVER.md)) — it scans your LAN and hands you a clickable link to the dashboard. |
+| Dashboard `birdwatchai.local:8080` won't load / don't know the Pi's IP | Run **BirdWatchFinder** (see [FIND-SERVER.md](FIND-SERVER.md)) — it scans your LAN and hands you a clickable link to the dashboard. |
 | Don't know the camera's IP for the RTSP URL | **BirdWatchFinder** (see [FIND-SERVER.md](FIND-SERVER.md)) also finds Tapo / ONVIF cameras and prints their IPs. Enable the camera's "Camera Account" in the Tapo app first. |
-| `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` / `Host key verification failed` | Expected after re-imaging the SD card, swapping Pis, or reusing a hostname — the Pi made new host keys and your PC remembers the old ones. Run `ssh-keygen -R birdwatch.local` (and again with the IP if you've connected that way too), then reconnect and accept the new fingerprint. See [Step 3](#if-ssh-shouts-remote-host-identification-has-changed) for how to verify the fingerprint first. |
+| `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` / `Host key verification failed` | Expected after re-imaging the SD card, swapping Pis, or reusing a hostname — the Pi made new host keys and your PC remembers the old ones. Run `ssh-keygen -R birdwatchai.local` (and again with the IP if you've connected that way too), then reconnect and accept the new fingerprint. See [Step 3](#if-ssh-shouts-remote-host-identification-has-changed) for how to verify the fingerprint first. |
 | `nmtui` → **Activate a connection** shows no Wi-Fi networks | The radio is off. In nmtui: **Radio** → **Turn Wi-Fi on** (or `nmcli radio wifi on`), then try **Activate a connection** again. Still empty? Set the country code: `sudo raspi-config nonint do_wifi_country US`. See [Step 3](#if-wi-fi-didnt-come-up-on-first-boot). |
 | `Permission denied (publickey,password)` | Username typo, or you didn't enable password SSH in Step 1's Services tab. Re-image. |
 | `docker: command not found` after Step 5 | The Docker install script failed silently. Run again and watch for errors. |
