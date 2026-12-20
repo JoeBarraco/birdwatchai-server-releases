@@ -25,7 +25,8 @@ route, if you'd rather run it that way).
 > they cover everything from a bare machine to a running dashboard in a
 > single linear flow:
 >
-> - [**Raspberry Pi (bare SD card)**](PISETUP.md)
+> - [**Raspberry Pi, the easy way (BirdWatchAI image)**](PI-IMAGE.md) — flash, boot, set up Wi-Fi from your phone
+> - [**Raspberry Pi, manual install**](PISETUP.md) — on a Pi you already use
 > - [**Windows 10 / 11**](WINDOWS-SETUP.md) — one-click installer, or Docker Desktop
 > - [**macOS (Intel or Apple Silicon, Docker Desktop)**](MACOS-SETUP.md)
 >
